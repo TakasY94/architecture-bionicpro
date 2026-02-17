@@ -1,2 +1,10 @@
 /postgres-keycloak-data
 2024__yandex-architecture-sso.code-workspace
+.idea/
+.gigaide/
+/airflow/logs/
+/.gigaide/
+/.idea/
+/.vscode/
+/bionicpro-auth/target/
+/bionicpro-reports/target/
