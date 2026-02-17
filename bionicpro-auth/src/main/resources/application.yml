@@ -1,0 +1,35 @@
+server:
+  port: 8000
+
+spring:
+  datasource:
+    url: jdbc:postgresql://keycloak_db:5432/keycloak_db
+    username: keycloak_user
+    password: keycloak_password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+  session:
+    redis:
+      flush-mode: on_save
+      namespace: "spring:session"
+    timeout: 3600s
+  data:
+    redis:
+      host: redis
+      port: 6379
+
+keycloak:
+  url: http://keycloak:8080
+  realm: reports-realm
+  client-id: bionicpro-auth
+  client-secret: bionicpro-auth-secret
+
+app:
+  encryption:
+    key: mySecretKeyForEncryption12345678

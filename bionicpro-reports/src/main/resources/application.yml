@@ -1,0 +1,57 @@
+server:
+  port: 8001
+
+spring:
+  datasource:
+    url: jdbc:ch://clickhouse:8123/crm_olap
+    username: admin
+    password: admin
+    driver-class-name: com.clickhouse.jdbc.Driver
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 30
+      minimum-idle: 5
+      idle-timeout: 300000
+  session:
+    redis:
+      flush-mode: on_save
+      namespace: "spring:session"
+    timeout: 3600s  # 1 hour
+  data:
+    redis:
+      host: redis
+      port: 6379
+
+keycloak:
+  url: http://keycloak:8080
+  realm: reports-realm
+  client-id: bionicpro-auth
+  client-secret: bionicpro-auth-secret
+
+security:
+  oauth2:
+    resourceserver:
+      jwt:
+        issuer-uri: ${keycloak.url}/realms/${keycloak.realm}
+        jwk-set-uri: ${keycloak.url}/realms/${keycloak.realm}/protocol/openid-connect/certs
+
+
+logging:
+  level:
+    root: DEBUG
+
+# S3/Minio configuration
+s3:
+  endpoint: ${S3_ENDPOINT:http://minio:9000}
+  access-key: ${S3_ACCESS_KEY:minio_user}
+  secret-key: ${S3_SECRET_KEY:minio_password}
+  bucket-name: ${S3_BUCKET_NAME:reports}
+
+# CDN configuration
+cdn:
+  base-url: ${CDN_BASE_URL:http://localhost:8083}
+
+# Cache configuration
+cache:
+  ttl:
+    hours: ${CACHE_TTL_HOURS:24}
